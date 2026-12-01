@@ -49,7 +49,7 @@
   - [x] 6.5 Implement the language toggle: full re-render in the other language, data and form input preserved
     - _Requirements: 7.2_
 
-- [ ] 7. Verify against the state matrix
+- [x] 7. Verify against the state matrix
   - Run `node --check` on all JS files (the PostFileSave hook should already enforce this)
   - Manually verify tasks at +5 days / +2 days / +5 hours / −1 hour / completed show the correct state, palette, countdown, and view in both EN and ID
   - Verify reload persistence (tasks, language, tombstones) and that seeding happens exactly once
