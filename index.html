@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="app.title">Graveyard Shift</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Creepster&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- ═══════════════════════════════════════════════════════
+       HEADER
+  ═══════════════════════════════════════════════════════ -->
+  <header class="site-header">
+    <div class="header-inner">
+      <h1 class="site-title" data-i18n="app.title">Graveyard Shift</h1>
+      <p class="site-tagline" data-i18n="app.tagline">Track your deadlines before they rise.</p>
+    </div>
+    <div class="header-controls">
+      <!-- View switch -->
+      <nav class="view-switch" role="navigation" aria-label="View switch">
+        <button
+          id="btn-view-list"
+          class="view-btn view-btn--active"
+          data-view="list"
+          data-i18n="nav.living"
+          aria-pressed="true"
+        >Living Tasks</button>
+        <button
+          id="btn-view-graveyard"
+          class="view-btn"
+          data-view="graveyard"
+          data-i18n="nav.graveyard"
+          aria-pressed="false"
+        >Graveyard</button>
+      </nav>
+      <!-- Language toggle -->
+      <button
+        id="btn-lang"
+        class="lang-toggle"
+        data-i18n="lang.toggle"
+        aria-label="Switch language"
+      >ID</button>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <!-- ═══════════════════════════════════════════════════════
+         TASK FORM SECTION
+    ═══════════════════════════════════════════════════════ -->
+    <section id="section-form" class="form-section" aria-label="Add task">
+      <h2 class="form-heading" data-i18n="form.heading">Summon a New Task</h2>
+      <form id="task-form" class="task-form" novalidate>
+        <div class="form-field">
+          <label class="form-label" for="input-title" data-i18n="form.labelTitle">Task title</label>
+          <input
+            id="input-title"
+            class="form-input"
+            type="text"
+            name="title"
+            maxlength="120"
+            autocomplete="off"
+            data-i18n-placeholder="form.placeholderTitle"
+          />
+          <span id="error-title" class="form-error" role="alert" aria-live="polite"></span>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="input-deadline" data-i18n="form.labelDeadline">Deadline</label>
+          <input
+            id="input-deadline"
+            class="form-input"
+            type="datetime-local"
+            name="deadline"
+          />
+          <span id="error-deadline" class="form-error" role="alert" aria-live="polite"></span>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="input-notes" data-i18n="form.labelNotes">Notes <span class="form-optional" data-i18n="form.optional">(optional)</span></label>
+          <textarea
+            id="input-notes"
+            class="form-input form-textarea"
+            name="notes"
+            rows="2"
+            data-i18n-placeholder="form.placeholderNotes"
+          ></textarea>
+        </div>
+
+        <button type="submit" class="btn btn--primary" data-i18n="form.addButton">
+          + Summon Monster
+        </button>
+      </form>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════
+         LIVING TASKS LIST SECTION
+    ═══════════════════════════════════════════════════════ -->
+    <section id="section-list" class="list-section" aria-label="Living tasks">
+      <div id="list-empty" class="empty-state" hidden>
+        <p class="empty-state__icon">🪦</p>
+        <p class="empty-state__text" data-i18n="list.empty">No monsters yet. Add a task to wake the dead.</p>
+      </div>
+      <ul id="task-list" class="task-list" role="list" aria-label="Task list"></ul>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════
+         GRAVEYARD SECTION
+    ═══════════════════════════════════════════════════════ -->
+    <section id="section-graveyard" class="graveyard-section" hidden aria-label="Graveyard">
+      <h2 class="graveyard-heading" data-i18n="graveyard.heading">The Graveyard</h2>
+
+      <!-- Risen (overdue, not yet completed) -->
+      <div class="graveyard-subsection">
+        <h3 class="graveyard-subheading" data-i18n="graveyard.risen">Risen</h3>
+        <div id="risen-empty" class="empty-state" hidden>
+          <p class="empty-state__icon">🌙</p>
+          <p class="empty-state__text" data-i18n="graveyard.risenEmpty">No restless dead. For now.</p>
+        </div>
+        <ul id="risen-list" class="graveyard-list graveyard-list--risen" role="list"></ul>
+      </div>
+
+      <!-- Defeated (completed) tombstones -->
+      <div class="graveyard-subsection">
+        <h3 class="graveyard-subheading" data-i18n="graveyard.defeated">Defeated</h3>
+        <div id="defeated-empty" class="empty-state" hidden>
+          <p class="empty-state__icon">💀</p>
+          <p class="empty-state__text" data-i18n="graveyard.defeatedEmpty">No tombstones yet. Complete a task to claim victory.</p>
+        </div>
+        <ul id="defeated-list" class="graveyard-list graveyard-list--defeated" role="list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      <span data-i18n="footer.builtWith">Built with</span>
+      <a href="https://kiro.dev" target="_blank" rel="noopener">Kiro</a>
+      &amp;
+      <span data-i18n="footer.halloween">🎃 Halloween spirit</span>
+    </p>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

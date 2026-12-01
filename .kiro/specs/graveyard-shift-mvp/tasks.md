@@ -1,16 +1,16 @@
 # Implementation Plan
 
-- [ ] 1. Scaffold the static site shell
+- [x] 1. Scaffold the static site shell
   - Create `index.html` with header (title, language toggle, view switch), task form section, main list section, and graveyard section
   - Create `css/styles.css` with graveyard theme tokens as custom properties on `:root` and base layout
   - Create empty ES module files `js/app.js`, `js/store.js`, `js/monsters.js`, `js/i18n.js` and wire `app.js` into `index.html` with `<script type="module">`
   - Add MIT `LICENSE` at repo root and confirm `.kiro/` is not excluded by any `.gitignore`
   - _Requirements: 8.5_
 
-- [ ] 2. Build the i18n module
-  - [ ] 2.1 Create the EN/ID dictionary in `js/i18n.js` covering app chrome, form labels, state names, graveyard strings, empty states, and time-unit keys, following `.kiro/steering/i18n.md`
+- [x] 2. Build the i18n module
+  - [x] 2.1 Create the EN/ID dictionary in `js/i18n.js` covering app chrome, form labels, state names, graveyard strings, empty states, and time-unit keys, following `.kiro/steering/i18n.md`
     - _Requirements: 7.1, 7.4_
-  - [ ] 2.2 Implement `t(key, params)`, `setLang(lang)` with persistence to `graveyard-shift.lang.v1`, `formatDate(iso)` via `Intl.DateTimeFormat`, and `relativeLabel(task, now)` composing "in X" / "overdue by X" from unit keys
+  - [x] 2.2 Implement `t(key, params)`, `setLang(lang)` with persistence to `graveyard-shift.lang.v1`, `formatDate(iso)` via `Intl.DateTimeFormat`, and `relativeLabel(task, now)` composing "in X" / "overdue by X" from unit keys
     - _Requirements: 7.2, 7.3, 7.4, 4.2_
 
 - [ ] 3. Build the store (persistence and CRUD)
