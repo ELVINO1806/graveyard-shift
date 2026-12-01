@@ -13,22 +13,22 @@
   - [x] 2.2 Implement `t(key, params)`, `setLang(lang)` with persistence to `graveyard-shift.lang.v1`, `formatDate(iso)` via `Intl.DateTimeFormat`, and `relativeLabel(task, now)` composing "in X" / "overdue by X" from unit keys
     - _Requirements: 7.2, 7.3, 7.4, 4.2_
 
-- [ ] 3. Build the store (persistence and CRUD)
-  - [ ] 3.1 Implement `loadTasks` / `saveTasks` against `graveyard-shift.tasks.v1` with try/catch corruption fallback to an empty list
+- [x] 3. Build the store (persistence and CRUD)
+  - [x] 3.1 Implement `loadTasks` / `saveTasks` against `graveyard-shift.tasks.v1` with try/catch corruption fallback to an empty list
     - _Requirements: 8.1, 8.2, 8.4_
-  - [ ] 3.2 Implement `addTask`, `updateTask`, `completeTask` (stamps `completedAt`), and `deleteTask`; every mutation saves immediately
+  - [x] 3.2 Implement `addTask`, `updateTask`, `completeTask` (stamps `completedAt`), and `deleteTask`; every mutation saves immediately
     - _Requirements: 1.1, 2.2, 2.3, 5.1_
-  - [ ] 3.3 Implement first-run seeding guarded by a seeded flag: three demo tasks at +5 days, +5 hours, and −2 days relative to first load
+  - [x] 3.3 Implement first-run seeding guarded by a seeded flag: three demo tasks at +5 days, +5 hours, and −2 days relative to first load
     - _Requirements: 8.3_
 
-- [ ] 4. Build the monster state machine and rendering
-  - [ ] 4.1 Implement pure `monsterState(task, now)` with the 72h / 24h / 0 thresholds and the `completedAt` → defeated override
+- [x] 4. Build the monster state machine and rendering
+  - [x] 4.1 Implement pure `monsterState(task, now)` with the 72h / 24h / 0 thresholds and the `completedAt` → defeated override
     - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5_
-  - [ ] 4.2 Implement `monsterType(id)` (hash of id mod 4) and four inline SVG monster variants (ghost, pumpkin-head, skeleton, bat)
+  - [x] 4.2 Implement `monsterType(id)` (hash of id mod 4) and four inline SVG monster variants (ghost, pumpkin-head, skeleton, bat)
     - _Requirements: 4.4_
-  - [ ] 4.3 Implement `renderCard(task, now)` producing a card with `data-state`, SVG monster, title, locale-formatted deadline, countdown label, translated state chip, and complete/edit/delete buttons
+  - [x] 4.3 Implement `renderCard(task, now)` producing a card with `data-state`, SVG monster, title, locale-formatted deadline, countdown label, translated state chip, and complete/edit/delete buttons
     - _Requirements: 4.1, 4.2, 4.3_
-  - [ ] 4.4 Implement `renderTombstone(task)` for defeated tasks in the graveyard (no complete action offered)
+  - [x] 4.4 Implement `renderTombstone(task)` for defeated tasks in the graveyard (no complete action offered)
     - _Requirements: 5.2, 5.4_
 
 - [ ] 5. Style the costume
