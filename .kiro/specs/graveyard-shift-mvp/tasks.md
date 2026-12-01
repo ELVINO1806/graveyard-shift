@@ -55,10 +55,10 @@
   - Verify reload persistence (tasks, language, tombstones) and that seeding happens exactly once
   - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5, 7.2, 8.2, 8.3_
 
-- [ ]* 8. Optional: WebAudio rise/defeat stings
+- [x]* 8. Optional: WebAudio rise/defeat stings
   - Generate a short oscillator sting in code (no audio files) played when a monster is first seen risen and when one is defeated, behind a mute toggle that defaults to on-demand (first user gesture)
   - _Requirements: 5.1_
 
-- [ ]* 9. Optional: extra monster variants and fog overlay
+- [x]* 9. Optional: extra monster variants and fog overlay
   - Add two more SVG body variants and a CSS fog layer over the graveyard section if time remains after task 7 passes
   - _Requirements: 4.4_

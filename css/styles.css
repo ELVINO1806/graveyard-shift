@@ -233,6 +233,23 @@ button {
   color: var(--color-bone);
 }
 
+/* ── 5b. MUTE TOGGLE (Task 8) ────────────────────────────── */
+.mute-toggle {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg);
+  color: var(--color-bone-dim);
+  font-size: var(--text-base);
+  line-height: 1;
+  transition: border-color var(--transition-fast), opacity var(--transition-fast);
+}
+
+.mute-toggle:hover {
+  border-color: var(--color-border-glow);
+  opacity: 0.85;
+}
+
 /* ── 6. TASK FORM ────────────────────────────────────────── */
 .form-section {
   background-color: var(--color-bg-raised);
@@ -518,6 +535,53 @@ button {
   border-color: var(--color-risen);
   box-shadow: var(--shadow-card), var(--glow-risen);
   background-color: #130d1e;
+  overflow: hidden;
+}
+
+/*
+ * Task 9: Fog overlay — CSS-only, risen state only.
+ * A ::before pseudo-element drifts a radial-gradient fog across the card.
+ * pointer-events: none so it doesn't block clicks.
+ * Animation is suppressed by prefers-reduced-motion.
+ */
+.monster-card[data-state="risen"]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    ellipse 80% 60% at 30% 60%,
+    rgba(125, 90, 156, 0.18) 0%,
+    rgba(40, 20, 60, 0.10) 55%,
+    transparent 100%
+  );
+  pointer-events: none;
+  animation: fog-drift 6s ease-in-out infinite alternate;
+  z-index: 0;
+}
+
+/* Keep card content above the fog layer */
+.monster-card[data-state="risen"] > * {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes fog-drift {
+  0%   { opacity: 0.6; transform: translateX(-8%) scaleX(1.0); }
+  50%  { opacity: 1.0; transform: translateX(4%)  scaleX(1.08); }
+  100% { opacity: 0.7; transform: translateX(8%)  scaleX(0.95); }
+}
+
+/* Respect prefers-reduced-motion: keep the fog visible but stop it moving */
+@media (prefers-reduced-motion: reduce) {
+  .monster-card[data-state="risen"]::before {
+    animation: none;
+    opacity: 0.7;
+  }
+  /* Also stop the glitch animation on the SVG */
+  .monster-card[data-state="risen"] .monster-svg svg {
+    animation: none;
+  }
 }
 
 .monster-card[data-state="risen"] .state-chip {

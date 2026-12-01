@@ -11,6 +11,7 @@
 import { initLang, setLang, getLang, t, onLangChange } from './i18n.js';
 import { list, addTask, updateTask, completeTask, deleteTask, seedTasks } from './store.js';
 import { monsterState, renderCard, renderTombstone } from './monsters.js';
+import { playDefeat, playRise, toggleMute, isMuted } from './audio.js';
 
 // ── BOOT ─────────────────────────────────────────────────────────────────────
 
@@ -34,6 +35,7 @@ import { monsterState, renderCard, renderTombstone } from './monsters.js';
   _bindViewSwitch();
   _bindForm();
   _bindListActions();
+  _bindMuteToggle();
 
   // 4. Register the re-render callback so setLang() triggers a full re-render.
   onLangChange(() => _renderAll());
@@ -53,6 +55,13 @@ import { monsterState, renderCard, renderTombstone } from './monsters.js';
  * @type {string}
  */
 let _lastSignature = '';
+
+/**
+ * Set of task IDs that were already in the 'risen' state on the last tick.
+ * The tick calls playRise() only for IDs that newly appeared in this set.
+ * @type {Set<string>}
+ */
+let _knownRisen = new Set();
 
 /**
  * Re-render both the living-tasks list and the graveyard.
@@ -170,19 +179,48 @@ function _buildSignature() {
 /**
  * Start the 30-second interval.
  * Re-renders only when the state/countdown signature has changed.
+ * Also plays the rise sting for any task that newly entered the 'risen' state.
  * This covers Requirement 3.6 (time-driven state changes visible within 30 s).
  */
 function _startTick() {
+  // Capture initial risen set so the first tick doesn't play stings for tasks
+  // that were already risen before the app loaded.
+  _knownRisen = _currentRisenIds();
+
   setInterval(() => {
     const sig = _buildSignature();
     if (sig !== _lastSignature) {
       _lastSignature = sig;
+
+      // Detect newly-risen tasks before re-rendering.
+      const nowRisen = _currentRisenIds();
+      for (const id of nowRisen) {
+        if (!_knownRisen.has(id)) {
+          playRise();
+          break; // one sting is enough even if multiple tasks rose at once
+        }
+      }
+      _knownRisen = nowRisen;
+
       _renderAll();
     }
   }, 30_000);
 
   // Capture the initial signature after the first render.
   _lastSignature = _buildSignature();
+}
+
+/**
+ * Return the set of task IDs currently in the 'risen' state.
+ * @returns {Set<string>}
+ */
+function _currentRisenIds() {
+  const now = new Date();
+  return new Set(
+    list()
+      .filter((task) => monsterState(task, now) === 'risen')
+      .map((task) => task.id)
+  );
 }
 
 // ── VIEW SWITCHING (Task 6.4) ────────────────────────────────────────────────
@@ -235,6 +273,34 @@ function _bindViewSwitch() {
   document.getElementById('btn-view-graveyard')?.addEventListener('click', () =>
     _switchView('graveyard')
   );
+}
+
+// ── MUTE TOGGLE (Task 8) ─────────────────────────────────────────────────────
+
+/**
+ * Wire the mute toggle button in the header.
+ * Clicking toggles mute state and updates the button icon (🔊/🔇).
+ * The initial icon is set here so it reflects the persisted preference.
+ */
+function _bindMuteToggle() {
+  const btn = document.getElementById('btn-mute');
+  if (!btn) return;
+  _updateMuteIcon(btn);
+  btn.addEventListener('click', () => {
+    toggleMute();
+    _updateMuteIcon(btn);
+  });
+}
+
+/**
+ * Update the mute button's icon and aria-label to reflect current state.
+ * @param {HTMLElement} btn
+ */
+function _updateMuteIcon(btn) {
+  const muted = isMuted();
+  btn.textContent = muted ? '🔇' : '🔊';
+  btn.setAttribute('aria-label', muted ? 'Unmute sounds' : 'Mute sounds');
+  btn.setAttribute('aria-pressed', String(muted));
 }
 
 // ── LANGUAGE TOGGLE (Task 6.5) ────────────────────────────────────────────────
@@ -381,6 +447,10 @@ function _handleComplete(id, triggerBtn) {
   if (card) {
     card.classList.add('monster-card--defeating');
   }
+
+  // Play the defeat sting immediately on the user gesture (required for
+  // AudioContext unlock — must be called synchronously in the click handler).
+  playDefeat();
 
   // Persist the completion after the animation finishes.
   setTimeout(() => {
