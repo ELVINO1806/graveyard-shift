@@ -31,22 +31,22 @@
   - [x] 4.4 Implement `renderTombstone(task)` for defeated tasks in the graveyard (no complete action offered)
     - _Requirements: 5.2, 5.4_
 
-- [ ] 5. Style the costume
+- [x] 5. Style the costume
   - Write `[data-state]` CSS rules: scale, palette, and animation intensity per state (calm small/slow → critical large/shaking → risen undead palette with glitch keyframes)
   - Style the defeat transition: on completion the card animates collapse/fade into its tombstone form
   - Style form, view switch, graveyard section, tombstones, and both empty states in the graveyard theme
   - _Requirements: 4.1, 5.1, 2.4, 6.3_
 
-- [ ] 6. Wire the app (app.js)
-  - [ ] 6.1 Implement boot sequence: restore language, load tasks, bind form/toggle/view events, initial render of both views, start the 30-second tick that re-renders when a state or countdown signature changes
+- [x] 6. Wire the app (app.js)
+  - [x] 6.1 Implement boot sequence: restore language, load tasks, bind form/toggle/view events, initial render of both views, start the 30-second tick that re-renders when a state or countdown signature changes
     - _Requirements: 3.6, 7.3, 8.2_
-  - [ ] 6.2 Implement form handling with validation: non-empty trimmed title and valid deadline required, translated inline error messages, optional notes stored
+  - [x] 6.2 Implement form handling with validation: non-empty trimmed title and valid deadline required, translated inline error messages, optional notes stored
     - _Requirements: 1.1, 1.2, 1.3, 1.4_
-  - [ ] 6.3 Implement delegated actions: complete (defeat + move to graveyard), delete (single confirmation), and inline edit that re-derives state from the new deadline
+  - [x] 6.3 Implement delegated actions: complete (defeat + move to graveyard), delete (single confirmation), and inline edit that re-derives state from the new deadline
     - _Requirements: 2.2, 2.3, 5.1, 5.3_
-  - [ ] 6.4 Implement view switching between main list and graveyard without reload and without losing in-progress form input; main list sorted by deadline ascending
+  - [x] 6.4 Implement view switching between main list and graveyard without reload and without losing in-progress form input; main list sorted by deadline ascending
     - _Requirements: 2.1, 6.1, 6.2, 6.4_
-  - [ ] 6.5 Implement the language toggle: full re-render in the other language, data and form input preserved
+  - [x] 6.5 Implement the language toggle: full re-render in the other language, data and form input preserved
     - _Requirements: 7.2_
 
 - [ ] 7. Verify against the state matrix

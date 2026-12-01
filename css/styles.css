@@ -702,7 +702,49 @@ button {
   gap: var(--space-2);
 }
 
-/* ── 16. RESPONSIVE ──────────────────────────────────────── */
+/* ── 16. MONSTER SVG FILLS PER STATE ────────────────────── */
+/* Each state colours the monster's SVG parts differently.    */
+/* monster-body: main silhouette fill                         */
+/* monster-eye:  eye socket / iris fill                       */
+/* monster-pupil: pupil fill (usually dark)                   */
+/* monster-accent: highlights, fangs, teeth, ears             */
+
+/* calm: green-tinted */
+.monster-card[data-state="calm"] .monster-body   { fill: var(--color-green-dim); }
+.monster-card[data-state="calm"] .monster-eye    { fill: var(--color-green-bright); }
+.monster-card[data-state="calm"] .monster-pupil  { fill: var(--color-bg); }
+.monster-card[data-state="calm"] .monster-accent { fill: var(--color-green); stroke: var(--color-green); }
+
+/* growing: orange-tinted */
+.monster-card[data-state="growing"] .monster-body   { fill: var(--color-orange-dim); }
+.monster-card[data-state="growing"] .monster-eye    { fill: var(--color-orange-bright); }
+.monster-card[data-state="growing"] .monster-pupil  { fill: var(--color-bg); }
+.monster-card[data-state="growing"] .monster-accent { fill: var(--color-orange); stroke: var(--color-orange); }
+
+/* critical: blood-red */
+.monster-card[data-state="critical"] .monster-body   { fill: var(--color-red-dim); }
+.monster-card[data-state="critical"] .monster-eye    { fill: var(--color-red-bright); }
+.monster-card[data-state="critical"] .monster-pupil  { fill: var(--color-bg); }
+.monster-card[data-state="critical"] .monster-accent { fill: var(--color-red); stroke: var(--color-red); }
+
+/* risen: undead purple */
+.monster-card[data-state="risen"] .monster-body   { fill: var(--color-risen-dim); }
+.monster-card[data-state="risen"] .monster-eye    { fill: var(--color-risen-bright); }
+.monster-card[data-state="risen"] .monster-pupil  { fill: var(--color-bg); }
+.monster-card[data-state="risen"] .monster-accent { fill: var(--color-risen); stroke: var(--color-risen); }
+
+/* defeated: muted (card during collapse animation) */
+.monster-card[data-state="defeated"] .monster-body   { fill: var(--color-defeated); }
+.monster-card[data-state="defeated"] .monster-eye    { fill: var(--color-defeated-text); }
+.monster-card[data-state="defeated"] .monster-pupil  { fill: var(--color-bg); }
+.monster-card[data-state="defeated"] .monster-accent { fill: var(--color-defeated); stroke: var(--color-defeated-text); }
+
+/* ── 17. TOMBSTONE SVG FILLS ─────────────────────────────── */
+.tombstone-slab  { fill: var(--color-defeated); }
+.tombstone-base  { fill: var(--color-bg-raised); }
+.tombstone-cross { stroke: var(--color-bone-dim); fill: none; }
+
+/* ── 18. RESPONSIVE ──────────────────────────────────────── */
 @media (max-width: 600px) {
   .site-header {
     flex-direction: column;

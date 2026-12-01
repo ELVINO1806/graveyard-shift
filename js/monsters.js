@@ -194,20 +194,22 @@ export function renderCard(task, now) {
     : '';
 
   li.innerHTML = `
-    <div class="monster-svg-wrapper" aria-hidden="true">
+    <div class="monster-svg" aria-hidden="true">
       ${svgHtml}
     </div>
-    <div class="monster-info">
-      <h3 class="monster-title">${_escHtml(task.title)}</h3>
-      <p class="monster-deadline">${t('time.deadline', { date: formatDate(task.deadline) })}</p>
-      <p class="monster-countdown">${relativeLabel(task, now)}</p>
-      ${task.notes ? `<p class="monster-notes">${_escHtml(task.notes)}</p>` : ''}
-    </div>
-    <div class="monster-state-chip" data-state="${state}">${t(`state.${state}`)}</div>
-    <div class="monster-actions">
-      ${completeBtn}
-      <button class="btn btn--edit"   data-action="edit"   data-id="${task.id}">${t('action.edit')}</button>
-      <button class="btn btn--delete" data-action="delete" data-id="${task.id}">${t('action.delete')}</button>
+    <div class="card-body">
+      <h3 class="card-title">${_escHtml(task.title)}</h3>
+      <div class="card-meta">
+        <span class="card-deadline">${t('time.deadline', { date: formatDate(task.deadline) })}</span>
+        <span class="card-countdown">${relativeLabel(task, now)}</span>
+        <span class="state-chip">${t(`state.${state}`)}</span>
+      </div>
+      ${task.notes ? `<p class="card-notes">${_escHtml(task.notes)}</p>` : ''}
+      <div class="card-actions">
+        ${completeBtn}
+        <button class="btn btn--sm btn--ghost" data-action="edit"   data-id="${task.id}">${t('action.edit')}</button>
+        <button class="btn btn--sm btn--danger" data-action="delete" data-id="${task.id}">${t('action.delete')}</button>
+      </div>
     </div>
   `;
 
@@ -226,7 +228,7 @@ export function renderCard(task, now) {
  */
 export function renderTombstone(task) {
   const li = document.createElement('li');
-  li.className     = 'tombstone-card';
+  li.className     = 'tombstone';
   li.dataset.state = 'defeated';
   li.dataset.id    = task.id;
 
@@ -236,7 +238,7 @@ export function renderTombstone(task) {
 
   li.innerHTML = `
     <div class="tombstone-icon" aria-hidden="true">
-      <svg class="tombstone-svg" viewBox="0 0 60 90" xmlns="http://www.w3.org/2000/svg" focusable="false">
+      <svg viewBox="0 0 60 90" xmlns="http://www.w3.org/2000/svg" focusable="false" width="48" height="72">
         <!-- slab -->
         <rect class="tombstone-slab" x="5" y="5" width="50" height="65" rx="25"/>
         <!-- base -->
@@ -244,20 +246,18 @@ export function renderTombstone(task) {
         <!-- cross -->
         <line class="tombstone-cross" x1="30" y1="18" x2="30" y2="52" stroke-width="4" stroke-linecap="round"/>
         <line class="tombstone-cross" x1="17" y1="30" x2="43" y2="30" stroke-width="4" stroke-linecap="round"/>
-        <!-- R.I.P text replaced by decorative lines to avoid font dependency -->
+        <!-- decorative lines (R.I.P) -->
         <line class="tombstone-cross" x1="20" y1="44" x2="40" y2="44" stroke-width="2" stroke-linecap="round"/>
         <line class="tombstone-cross" x1="23" y1="50" x2="37" y2="50" stroke-width="2" stroke-linecap="round"/>
       </svg>
     </div>
-    <div class="tombstone-info">
-      <h3 class="tombstone-title">${_escHtml(task.title)}</h3>
-      ${completedLabel ? `<p class="tombstone-completed">${completedLabel}</p>` : ''}
-      <p class="tombstone-deadline">${t('time.deadline', { date: formatDate(task.deadline) })}</p>
-      ${task.notes ? `<p class="tombstone-notes">${_escHtml(task.notes)}</p>` : ''}
+    <div class="tombstone-body">
+      <p class="tombstone-title">${_escHtml(task.title)}</p>
+      <p class="tombstone-date">${completedLabel || t('time.deadline', { date: formatDate(task.deadline) })}</p>
+      ${task.notes ? `<p class="card-notes" style="font-size:var(--text-xs)">${_escHtml(task.notes)}</p>` : ''}
     </div>
-    <div class="tombstone-state-chip">${t('state.defeated')}</div>
     <div class="tombstone-actions">
-      <button class="btn btn--delete" data-action="delete" data-id="${task.id}">${t('action.delete')}</button>
+      <button class="btn btn--sm btn--danger" data-action="delete" data-id="${task.id}">${t('action.delete')}</button>
     </div>
   `;
 
