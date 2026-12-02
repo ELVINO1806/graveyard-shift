@@ -13,6 +13,23 @@ import { list, addTask, updateTask, completeTask, deleteTask, seedTasks } from '
 import { monsterState, renderCard, renderTombstone } from './monsters.js';
 import { playDefeat, playRise, toggleMute, isMuted } from './audio.js';
 
+// ── STATE (declared before boot: the boot IIFE below runs during module
+// evaluation, so every binding it can reach must already be initialized) ──
+
+/**
+ * Full render signature from the last render pass.
+ * Used by the tick to skip unchanged re-renders.
+ * @type {string}
+ */
+let _lastSignature = '';
+
+/**
+ * Set of task IDs that were already in the 'risen' state on the last tick.
+ * The tick calls playRise() only for IDs that newly appeared in this set.
+ * @type {Set<string>}
+ */
+let _knownRisen = new Set();
+
 // ── BOOT ─────────────────────────────────────────────────────────────────────
 
 /**
@@ -48,20 +65,6 @@ import { playDefeat, playRise, toggleMute, isMuted } from './audio.js';
 })();
 
 // ── RENDERING ────────────────────────────────────────────────────────────────
-
-/**
- * Full render signature from the last render pass.
- * Used by the tick to skip unchanged re-renders.
- * @type {string}
- */
-let _lastSignature = '';
-
-/**
- * Set of task IDs that were already in the 'risen' state on the last tick.
- * The tick calls playRise() only for IDs that newly appeared in this set.
- * @type {Set<string>}
- */
-let _knownRisen = new Set();
 
 /**
  * Re-render both the living-tasks list and the graveyard.
